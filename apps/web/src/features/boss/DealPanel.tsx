@@ -65,7 +65,7 @@ export function DealBoard({ view, players, meId, big, compact }: Props & { big?:
           <p className="text-[11px] font-semibold opacity-70">{t('boss.deal.people', { count: space.teamCount })} · $×{space.dividends}</p>
         </div>
         {/* fixed room for the price so it never sits on the slots */}
-        <PriceTag key={deal.totalValue} amount={deal.totalValue} share={view.currentShareValue} dividends={space.dividends} size={big ? 30 : 20} className="boss-price-pop mr-1 mt-2 shrink-0 self-start" />
+        <PriceTag key={deal.totalValue} amount={deal.totalValue} share={view.currentShareValue} dividends={space.dividends} size={big ? 30 : 20} className="boss-price-pop boss-price-dark shrink-0 self-start" />
       </header>
 
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${space.groups.length}, minmax(0, 1fr))` }}>

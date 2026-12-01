@@ -74,11 +74,11 @@ export function PlayerName({ name, max = 6, className }: { name: string; max?: n
 export function PriceTag({ amount, share, dividends, size = 30, className }: { amount: number; share?: number; dividends?: number; size?: number; className?: string }) {
   const { t } = useTranslation()
   return (
-    // minimal: a plain big number, colour from where it sits (white on the felt, dark on a card); no frame
-    <span className={cn('boss-price inline-flex shrink-0 flex-col items-end leading-none', className)}>
-      <span className="font-semibold opacity-60" style={{ fontSize: Math.max(10, size * 0.3) }}>{t('boss.deal.thisDeal')}</span>
-      <span className="font-black tabular-nums tracking-tight" style={{ fontSize: size }}>{amount === 0 ? '$0' : t('boss.money', { m: millions(amount) })}</span>
-      {share !== undefined && dividends !== undefined && <span className="font-semibold tabular-nums opacity-60" style={{ fontSize: Math.max(10, size * 0.3) }}>{t('boss.money', { m: millions(share) })} × {dividends}</span>}
+    // a small contract card: cream on the felt (boss-price-dark: navy, for cream panels)
+    <span className={cn('boss-price inline-flex shrink-0 flex-col items-center leading-none', className)} style={{ padding: `${size * 0.22}px ${size * 0.42}px ${size * 0.26}px`, gap: size * 0.1 }}>
+      <span className="boss-price-label font-bold" style={{ fontSize: Math.max(10, size * 0.3) }}>{t('boss.deal.thisDeal')}</span>
+      <span className="boss-price-amount font-black tabular-nums tracking-tight" style={{ fontSize: size }}>{amount === 0 ? '$0' : t('boss.money', { m: millions(amount) })}</span>
+      {share !== undefined && dividends !== undefined && <span className="boss-price-chip font-bold tabular-nums" style={{ fontSize: Math.max(10, size * 0.3) }}>{t('boss.money', { m: millions(share) })} × {dividends}</span>}
     </span>
   )
 }
