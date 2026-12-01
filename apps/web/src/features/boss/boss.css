@@ -421,3 +421,5 @@
 
 /* public money pile: gold coin stacks */
 .boss-cash-stack { width: 6px; border-radius: 2px 2px 1px 1px; background: repeating-linear-gradient(to top, #c98a12 0 2px, #ffd25a 2px 4px); box-shadow: 0 1px 0 #7a4f00; }
+/* the price on the board art: centred, readable without a frame */
+.boss-table-board .boss-price { align-items: center; color: #fff; text-shadow: 0 2px 10px #000d, 0 0 2px #000; }
