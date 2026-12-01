@@ -412,6 +412,8 @@ export const en: Messages = {
     lockedSuffix: ' (coming soon)',
   },
   boss: {
+    pile_zero: 'No money',
+    pile_other: '{{count}} money piles',
     log: {
       title: 'What happened',
       here: 'Current space',

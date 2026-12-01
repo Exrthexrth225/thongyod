@@ -4,7 +4,7 @@ import { Crown, Layers, UserRound, WifiOff } from 'lucide-react'
 import type { BossBoardSpace, BossSeatView, BossView, InvestorTeam, RoomPlayer } from '@/api/types'
 import { cn } from '@/lib/utils'
 import { Word } from './Word'
-import { cardBackArt, faceArt, millions, moneyArt, shortName, teamArt, TEAM_COLOR, type Mood, type TileShape } from './meta'
+import { cardBackArt, faceArt, millions, shortName, teamArt, TEAM_COLOR, type Mood, type TileShape } from './meta'
 
 export function TeamBadge({ team, className, dim }: { team: InvestorTeam; className?: string; dim?: boolean }) {
   const { t } = useTranslation()
@@ -82,19 +82,22 @@ export function PriceTag({ amount, share, dividends, size = 30, className }: { a
   )
 }
 
-const TIER_COINS: Record<NonNullable<BossSeatView['cashTier']>, number> = { empty: 0, low: 1, mid: 2, high: 3, rich: 4 }
-
-/** Opponents' cash is a coin stack (exact amount only for me, or for all at the end). */
-export function CashTag({ seat, className }: { seat: BossSeatView; className?: string }) {
-  if (seat.exactCash !== null) return <Money amount={seat.exactCash} className={cn('text-amber-600 dark:text-amber-300', className)} />
-  // Other wallets are private until the end.
-  if (!seat.cashTier) return null
-  const n = TIER_COINS[seat.cashTier]
+/** How rich someone looks: 0–6 gold coin stacks, growing left to right. Everyone sees it; nobody sees the amount. */
+export function CashPile({ stacks, className }: { stacks: number; className?: string }) {
+  const { t } = useTranslation()
   return (
-    <span className={cn('flex h-5 items-end', className)} aria-label={seat.cashTier}>
-      {n === 0 ? <span className="text-xs opacity-70">$0</span> : Array.from({ length: n }, (_, i) => <img key={i} src={moneyArt('coin')} alt="" className="-mr-2 size-5" style={{ transform: `translateY(${-i * 2}px)` }} />)}
+    <span className={cn('boss-cash-pile inline-flex h-5 items-end gap-[2px]', className)} role="img" aria-label={t('boss.pile', { count: stacks })}>
+      {stacks === 0
+        ? <span className="text-[10px] font-bold opacity-60">$0</span>
+        : Array.from({ length: stacks }, (_, i) => <span key={i} className="boss-cash-stack" style={{ height: `${40 + i * 12}%` }} />)}
     </span>
   )
+}
+
+/** My cash as a number; everyone else's as a pile (exact amounts for all only at the end). */
+export function CashTag({ seat, className }: { seat: BossSeatView; className?: string }) {
+  if (seat.exactCash !== null) return <Money amount={seat.exactCash} className={cn('text-amber-600 dark:text-amber-300', className)} />
+  return <CashPile stacks={seat.cashStacks} className={className} />
 }
 
 /**

@@ -31,6 +31,16 @@ export function cashTierOf(cash) {
   return 'rich'
 }
 
+/** Money piles everyone can see (no exact amounts): upper bounds for 1..5 stacks; at or above the last → 6. */
+export const CASH_STACK_STEPS = [5_000_000, 12_000_000, 22_000_000, 35_000_000, 50_000_000]
+
+/** @param {number} cash */
+export function cashStacksOf(cash) {
+  if (!(cash > 0)) return 0
+  const i = CASH_STACK_STEPS.findIndex((top) => cash < top)
+  return i === -1 ? CASH_STACK_STEPS.length + 1 : i + 1
+}
+
 /** Valid investors-per-player counts for a table size (six unique investors). */
 export function investorChoices(players) {
   return Array.from({ length: Math.max(1, Math.floor(TEAMS.length / players)) }, (_, i) => i + 1)
@@ -902,8 +912,9 @@ export function projectBossView(state, viewerId, board) {
       investors: [...s.investors],
       portrait: s.portrait ?? s.investors[0] ?? null,
       handCount: s.hand.length,
-      // Wallets stay private until the end.
-      cashTier: s.id === viewerId || reveal ? cashTierOf(s.cash) : null,
+      // Exact wallets stay private until the end; how rich someone looks (a pile) is public.
+      cashTier: cashTierOf(s.cash),
+      cashStacks: cashStacksOf(s.cash),
       exactCash: s.id === viewerId || reveal ? s.cash : null,
     })),
     investorsEach: state.settings.investorsEach ?? defaultInvestorsEach(state.seats.length),

@@ -418,3 +418,6 @@
 .boss-game .boss-editor > header, .boss-game .boss-editor > header > button { min-height: 32px; height: 32px; }
 .boss-game:is([data-players='5'],[data-players='6']):not([data-own-screen=true]) .boss-me-faces { height: 3rem; }
 .boss-game:is([data-players='5'],[data-players='6']):not([data-own-screen=true]) .boss-wallet { font-size: 1.75rem; }
+
+/* public money pile: gold coin stacks */
+.boss-cash-stack { width: 6px; border-radius: 2px 2px 1px 1px; background: repeating-linear-gradient(to top, #c98a12 0 2px, #ffd25a 2px 4px); box-shadow: 0 1px 0 #7a4f00; }

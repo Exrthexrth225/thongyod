@@ -379,13 +379,19 @@ test('skip and kick: boss away fails the deal, a supplier is taken out (slot reo
   assert.equal(twoLeft.phase, 'game_over')
 })
 
+test('money piles: fixed steps, 0 for no money, 6 at the top', async () => {
+  const { cashStacksOf } = await import('../../../packages/shared/content/boss-engine.mjs')
+  assert.deepEqual([0, -1, 1, 4_999_999, 5_000_000, 11_999_999, 12_000_000, 34_999_999, 49_999_999, 50_000_000, 200_000_000].map(cashStacksOf), [0, 0, 1, 1, 2, 2, 3, 4, 5, 6, 6])
+})
+
 test('views hide other hands and wallets until the end; duplicates are ignored', () => {
   let s = table({ p2: [{ kind: 'stop' }] })
   s.seats[1].cash = 7_000_000
   const v = projectBossView(s, 'p1', board)
   assert.equal(v.myHand.length, 0)
   assert.equal(v.seats[1].exactCash, null)
-  assert.equal(v.seats[1].cashTier, null)
+  // a money pile is public, the amount is not
+  assert.equal(v.seats[1].cashStacks, 2)
   assert.equal(v.seats[1].handCount, 1)
   const r1 = applyBossAction(s, 'p1', { actionId: 'same', action: { type: 'roll_die' } }, board, zero, 1)
   const r2 = applyBossAction(r1.state, 'p1', { actionId: 'same', action: { type: 'roll_die' } }, board, zero, 2)

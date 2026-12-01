@@ -414,6 +414,8 @@ export const th = {
     lockedSuffix: ' (เร็วๆ นี้)',
   },
   boss: {
+    pile_zero: 'ไม่มีเงิน',
+    pile_other: 'กองเงิน {{count}} กอง',
     log: {
       title: 'เกิดอะไรขึ้นบ้าง',
       here: 'ช่องที่อยู่ตอนนี้',

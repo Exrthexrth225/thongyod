@@ -147,6 +147,8 @@ export type BossSeatView = {
   handCount: number
   /** Own (or everyone's after game_over); null otherwise. */
   cashTier: BossCashTier | null
+  /** 0–6 money piles, visible to everyone (exact money is not). */
+  cashStacks: number
   /** The viewer's own cash, or everyone's after game_over. */
   exactCash: number | null
 }

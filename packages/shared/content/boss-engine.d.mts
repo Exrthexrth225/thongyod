@@ -52,6 +52,8 @@ export const STOP_WINDOW_MS: number
 export const CLOSING_MS: number
 export function buildDeck(): BossHandCard[]
 export function spaceTeams(space: { groups: { teams: InvestorTeam[] }[] }): InvestorTeam[]
+export const CASH_STACK_STEPS: number[]
+export function cashStacksOf(cash: number): number
 export function cashTierOf(cash: number): NonNullable<BossView['seats'][number]['cashTier']>
 export function activeTeamProviders(state: BossInternalState): Partial<Record<InvestorTeam, string[]>>
 export function contributorIds(state: BossInternalState): string[]
